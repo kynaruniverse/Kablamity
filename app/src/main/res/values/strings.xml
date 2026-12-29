@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kablamity</string>
+    <string name="hello_world">Hello, Kablamity.</string>
+    <string name="phase0_pipeline">Phase 0 — Pipeline</string>
+    <string name="offline_note">Everything stays on this phone.</string>
+</resources>

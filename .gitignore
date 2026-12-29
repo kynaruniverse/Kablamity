@@ -1,0 +1,14 @@
+# Local Android SDK path; never commit machine-specific configuration.
+local.properties
+
+# Gradle state and build outputs.
+.gradle/
+**/build/
+
+# IDE / local editor state.
+.idea/
+*.iml
+.DS_Store
+
+# Do not ignore keystore/: the Session 0 debug keystore must be committed to
+# this private repository so all installs use the same signing certificate.

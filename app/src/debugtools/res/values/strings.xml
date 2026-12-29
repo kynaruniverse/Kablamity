@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="frame_metrics_hud_title">FrameMetrics HUD — stub</string>
+    <string name="frame_metrics_hud_pending">Frame-time values are not wired yet.</string>
+</resources>
