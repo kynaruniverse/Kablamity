@@ -30,3 +30,8 @@ The official Android Compose Material 3 design-system page states that Material 
 
 - Android Developers, Material 3 in Compose: https://developer.android.com/develop/ui/compose/designsystems/material3
 - Verified 2026-12-29.
+
+The pinned AndroidX Activity Compose 1.10.1 POM was checked; it declares `androidx.lifecycle:lifecycle-viewmodel` as a compile dependency and `kotlinx-coroutines-core` 1.7.3 as a runtime dependency. Session 1 declares the same coroutines version explicitly so its `Dispatchers.IO` and `withContext` API usage is on the compile classpath; it does not introduce an unlisted library.
+
+- AndroidX Activity Compose 1.10.1 POM: https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/1.10.1/activity-compose-1.10.1.pom
+- Verified 2026-12-29.
