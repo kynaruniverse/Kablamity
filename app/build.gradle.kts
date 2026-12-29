@@ -1,3 +1,6 @@
+import groovy.json.JsonSlurper
+import org.gradle.api.GradleException
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -80,6 +83,87 @@ android {
     buildFeatures {
         compose = true
     }
+}
+
+val assetManifestFile = layout.projectDirectory.file("src/main/assets/manifest.json").asFile
+val manifestAssetRoots = listOf(
+    "src/main/assets",
+    "src/main/res/font",
+    "src/main/res/drawable",
+)
+
+val verifyAssetManifest = tasks.register("verifyAssetManifest") {
+    group = "verification"
+    description = "Fails if a shipped asset lacks complete provenance in assets/manifest.json."
+    inputs.files(manifestAssetRoots.map { file(it) })
+    inputs.file(assetManifestFile)
+
+    doLast {
+        if (!assetManifestFile.isFile) {
+            throw GradleException("Missing asset manifest: ${assetManifestFile.relativeTo(project.projectDir)}")
+        }
+
+        val parsedManifest = JsonSlurper().parse(assetManifestFile) as? Map<*, *>
+            ?: throw GradleException("assets/manifest.json must contain a JSON object.")
+        val records = parsedManifest["assets"] as? List<*>
+            ?: throw GradleException("assets/manifest.json must contain an 'assets' array.")
+        val declaredPaths = mutableSetOf<String>()
+
+        records.forEachIndexed { index, value ->
+            val record = value as? Map<*, *>
+                ?: throw GradleException("Asset entry $index must be a JSON object.")
+            val path = record["path"] as? String
+                ?: throw GradleException("Asset entry $index is missing a string 'path'.")
+            listOf("source_url", "author", "license", "date").forEach { key ->
+                if ((record[key] as? String).isNullOrBlank()) {
+                    throw GradleException("Asset '$path' is missing '$key'.")
+                }
+            }
+            if (path.startsWith("/") || path.contains('\\') || path.split('/').any { it == ".." }) {
+                throw GradleException("Asset path must be a safe module-relative path: '$path'.")
+            }
+            if (!declaredPaths.add(path)) {
+                throw GradleException("Duplicate asset manifest path: '$path'.")
+            }
+            if (!project.file(path).isFile) {
+                throw GradleException("Manifest asset does not exist: '$path'.")
+            }
+
+            val licenseTextPath = record["license_text_path"] as? String
+            if (licenseTextPath != null) {
+                if (licenseTextPath.startsWith("/") || licenseTextPath.contains('\\') ||
+                    licenseTextPath.split('/').any { it == ".." }
+                ) {
+                    throw GradleException("License text path must stay inside app assets: '$licenseTextPath'.")
+                }
+                if (!project.file("src/main/assets/$licenseTextPath").isFile) {
+                    throw GradleException("License text for '$path' is missing: '$licenseTextPath'.")
+                }
+            }
+        }
+
+        val actualPaths = manifestAssetRoots
+            .flatMap { rootPath -> project.file(rootPath).walkTopDown().filter { it.isFile }.toList() }
+            .filterNot { it.relativeTo(project.projectDir).invariantSeparatorsPath == "src/main/assets/manifest.json" }
+            .map { it.relativeTo(project.projectDir).invariantSeparatorsPath }
+            .toSet()
+        val unregistered = actualPaths - declaredPaths
+        val missingFiles = declaredPaths - actualPaths
+
+        if (unregistered.isNotEmpty() || missingFiles.isNotEmpty()) {
+            val details = buildList {
+                if (unregistered.isNotEmpty()) add("Unregistered files: ${unregistered.sorted().joinToString()}")
+                if (missingFiles.isNotEmpty()) add("Manifest entries not found in shipped roots: ${missingFiles.sorted().joinToString()}")
+            }.joinToString("\n")
+            throw GradleException("Asset manifest check failed.\n$details")
+        }
+
+        logger.lifecycle("Asset manifest verified: ${actualPaths.size} shipped assets registered.")
+    }
+}
+
+tasks.matching { it.name == "preBuild" }.configureEach {
+    dependsOn(verifyAssetManifest)
 }
 
 dependencies {
