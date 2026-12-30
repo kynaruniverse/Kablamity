@@ -28,7 +28,7 @@ Observations (NOT NFR-01 measurements — static hello screen, cold start, AC-04
 | Check | Result |
 | --- | --- |
 | fetch-fonts green: 5 fonts + 5 OFL texts bot-committed, pulled in Spck (H15) | PASS |
-| checkAssetManifest green with fonts + all images in manifest (H16) | _this build_ |
+| checkAssetManifest green with fonts + all images in manifest (H16) | PASS |
 | Test card opens offline on the S20 FE; fonts render (Oswald/Inter/Anton/Jakarta italic) | _pending_ |
 | Tier / finish / input-mode panel works; tier switch changes band, pip sides, rules box | _pending_ |
 | Memory class + large class + Java/native heap logged on the S20 FE (13.2) | _pending_ |

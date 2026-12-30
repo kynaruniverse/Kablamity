@@ -115,3 +115,8 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   rotation-sensor presence shown. DebugToolsHost is now HUD-only; smoke moved into the
   inline DebugDiagnostics section so the panel owns the screen bottom.
 - D-029: versionCode 3 / versionName 0.0.3 for session-1 commit 2.
+- 
+- D-030 (session-1 finding): Compose's resource Font() overload orders parameters
+  (resId, weight, style, loadingStrategy, variationSettings) — variationSettings is
+  NOT the 4th positional slot (it is on the asset/file overloads). Always pass
+  variationSettings as a named argument. Fixed both Inter Font() calls.

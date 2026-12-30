@@ -31,8 +31,18 @@ object AppTokens {
 
 // Variable fonts: weights selected via FontVariation on API 33 (D-026).
 private val Inter = FontFamily(
-    Font(R.font.inter_variable, FontWeight.Normal, FontStyle.Normal, FontVariation.Settings(FontVariation.weight(400))),
-    Font(R.font.inter_variable, FontWeight.SemiBold, FontStyle.Normal, FontVariation.Settings(FontVariation.weight(600))),
+    Font(
+        R.font.inter_variable,
+        FontWeight.Normal,
+        FontStyle.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(400))
+    ),
+    Font(
+        R.font.inter_variable,
+        FontWeight.SemiBold,
+        FontStyle.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(600))
+    ),
 )
 private val Limelight = FontFamily(Font(R.font.limelight_regular))
 
