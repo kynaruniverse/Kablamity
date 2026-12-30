@@ -33,9 +33,15 @@ jobs:
           SHA=$(curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)
           echo "$SHA  gradle-8.13-bin.zip" | sha256sum -c -
           unzip -q gradle-8.13-bin.zip
+          # Gradle 8.13 refuses to run in a dir with no settings file (session-0 finding).
+          touch settings.gradle.kts
           ./gradle-8.13/bin/gradle wrapper --gradle-version 8.13 --distribution-type bin \
             --gradle-distribution-sha256-sum "$SHA" --no-daemon -q
-          cp -r gradle gradlew gradlew.bat "$GITHUB_WORKSPACE/"
+          cat gradle/wrapper/gradle-wrapper.properties
+          # Merge-copy: repo already has gradle/libs.versions.toml — never nest gradle/gradle.
+          mkdir -p "$GITHUB_WORKSPACE/gradle"
+          cp -r gradle/. "$GITHUB_WORKSPACE/gradle/"
+          cp gradlew gradlew.bat "$GITHUB_WORKSPACE/"
           chmod +x "$GITHUB_WORKSPACE/gradlew"
       - name: Commit and push
         run: |
@@ -43,5 +49,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gradle gradlew gradlew.bat
-          git commit -m "ci: generate Gradle 8.13 wrapper (bootstrap-wrapper, spec 2.4)"
-          git push
+          if git diff --cached --quiet; then
+            echo "Wrapper already up to date; nothing to commit."
+          else
+            git commit -m "ci: generate Gradle 8.13 wrapper (bootstrap-wrapper, spec 2.4)"
+            git push
+          fi

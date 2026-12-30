@@ -47,3 +47,10 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
 - D-015: Fonts are bundled in session 1 (§17.1); the session-0 wordmark uses the
   system font temporarily. Packages `render`, `data`, `export`, `work`, `tokens`
   (§23.1) are created when their first real file lands, not as empty folders.
+
+- D-016 (session-0 finding): Gradle 8.13 will not execute the wrapper task in a
+  directory without a settings file; bootstrap-wrapper now writes a stub
+  settings.gradle.kts in the temp dir. Wrapper files are merge-copied into gradle/
+  so libs.versions.toml is preserved (plain cp -r would nest gradle/gradle).
+  The first automatic build-apk run failed at the BX-6 keystore guard before the
+  keystore existed — expected behaviour, not a defect.
