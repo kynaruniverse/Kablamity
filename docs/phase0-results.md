@@ -32,6 +32,13 @@ This log is the evidence record for Phase 0 acceptance checks. Do not enter esti
 
 The reported checks cover the Session 1 setup acceptance items the owner tested; no commit hash, runner, phone model/Android version, workflow duration, or run link was provided. Do not treat this as independent CI or device verification.
 
+## Session 2 — Tier frame preview
+
+| Date (UTC) | Commit | Workflow / variant | Result | Runner / Android SDK 36 availability | Duration (min) | Notes / link |
+|---|---|---|---|---|---:|---|
+| 2026-12-30 | Not provided | `build-apk` / debug | **Owner-reported pass:** Step 1 Actions green. | Not provided | Not provided | User report; run URL and commit were not supplied. |
+| 2026-12-30 | `8d2fd9365d057b7e2e395b861f3b107a0cccbd4a` | `build-apk` / debug | **Failed:** `:app:compileDebugKotlin` reported unresolved `toSp`, nullable memory-property smart-cast errors, and `Dp.Zero`/outline-offset type-inference errors. | GitHub-hosted Ubuntu 26.04; Android SDK 36 availability not shown | 0.42 (Gradle task) | Failure shown in the owner-supplied Actions log; Gradle reported `BUILD FAILED in 25s`. Workflow URL not provided. |
+
 ## Later Phase 0 sessions
 
 Add dated results, device conditions, benchmark configuration, HUD p95 overrun, dropped frames, shader/export outcomes, and go/no-go findings here as the corresponding sessions are explicitly started. Do not pre-fill results.
