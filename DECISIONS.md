@@ -62,3 +62,11 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   src/debugtools/res (wired into debug + benchmark source sets). Real Material
   Symbols assets arrive with the session-2 UI work. First-build log also showed:
   wrapper validation green, KSP/Room/Hilt green, SDK 36 present, ~2 min cold build.
+
+- D-018 (OP-14 closed): first green build pins the toolchain — Kotlin 2.2.21,
+  KSP 2.2.21-2.0.4, Compose BOM 2025.10.01, Room 2.8.3, Hilt 2.57.2,
+  WorkManager 2.11.2, core-ktx 1.17.0, activity-compose 1.11.0,
+  core-splashscreen 1.0.1, coroutines 1.10.2, serialization-json 1.9.0,
+  on AGP 8.13.0 / Gradle 8.13 / JDK 17 with SDK 36 on the runner. D-001 is now PINNED.
+  Install-over (AC-01) is proven via a versionCode/versionName bump because
+  docs-only pushes skip CI.
