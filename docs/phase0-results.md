@@ -27,11 +27,13 @@ Observations (NOT NFR-01 measurements — static hello screen, cold start, AC-04
 
 | Check | Result |
 | --- | --- |
-| fetch-fonts green: 5 fonts + 5 OFL texts bot-committed (H15) | _pending_ |
-| checkAssetManifest green with fonts + all drawables in manifest (H16) | _pending_ |
-| Test card opens offline on the S20 FE (no library, no DB, no editor) | _pending_ |
-| Tier / finish / input-mode panel works | _pending_ |
-| Memory class + heap logged on the S20 FE (13.2) | _pending_ |
+| fetch-fonts green: 5 fonts + 5 OFL texts bot-committed, pulled in Spck (H15) | PASS |
+| checkAssetManifest green with fonts + all images in manifest (H16) | _this build_ |
+| Test card opens offline on the S20 FE; fonts render (Oswald/Inter/Anton/Jakarta italic) | _pending_ |
+| Tier / finish / input-mode panel works; tier switch changes band, pip sides, rules box | _pending_ |
+| Memory class + large class + Java/native heap logged on the S20 FE (13.2) | _pending_ |
+| AGSL probe: trivial RuntimeShader compiles on the S20 FE driver (API 33 baseline) | _pending_ |
+| R8 smoke still 4x OK on benchmark (regression check) | _pending_ |
 
 ## Sessions 1–5
 To be added per §17.1. Go/no-go record per §17.3 (AC-27).

@@ -98,3 +98,20 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
 - D-024: H16 check scope = main assets/, res/font/, res/drawable/, mipmap-anydpi-v26/
   and debugtools/res/drawable/. Manifest paths are relative to app/src. values/ and
   xml/ config resources are not assets. Supersedes the assets/-relative schema of D-012.
+- D-025: session-1 test card is a provisional renderer (render/Phase0Card.kt): rough
+  rectangle band, rule-7.2 zone arithmetic, exact 6.3 pip position/sides, no stepped
+  corners (session 2), no auto-fit (V1), no shaders (session 3). Starter content lives
+  in data/TestCard.kt as data constants (becomes DM-01 fields in V1), not strings.xml;
+  tier/finish/input labels are in strings.xml (H7, AC-26). Card text drawn with
+  android.graphics.Paint at physical px (pt x 0.3528 x pxPerMm), immune to font scale.
+- D-026: variable fonts exposed via Compose FontVariation (API 33): Inter 400/600,
+  Limelight static for the top bar (22 sp), sizes per 5.5. Oswald/Anton/Plus Jakarta
+  italic loaded natively for card text at default instances.
+- D-027: AGSL baseline probe (session 1 "API 33 baseline for AGSL"): debugtools
+  compiles a trivial RuntimeShader and draws a swatch; failure is a driver finding
+  recorded in phase0-results (ERR-40 pattern), never a crash. Real finishes: session 3.
+- D-028: finish panel offers matte + sunsetHolo; sunsetHolo renders matte with a
+  session-3 note. Input panel stores touch/sensor/scripted (consumed in session 4);
+  rotation-sensor presence shown. DebugToolsHost is now HUD-only; smoke moved into the
+  inline DebugDiagnostics section so the panel owns the screen bottom.
+- D-029: versionCode 3 / versionName 0.0.3 for session-1 commit 2.

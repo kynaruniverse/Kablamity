@@ -1,10 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Kablamity</string>
-    <string name="hello_phase">Phase 0 · Session 0 — pipeline check</string>
-    <string name="hello_body">If you can read this on the phone, the pipeline works.</string>
-    <string name="hello_build">Build %1$s · v%2$s</string>
-    <string name="hello_release_tools_off">Release build: debug tools are compiled out.</string>
+    <string name="phase0_title">Phase 0 · Session 1 — test card</string>
+    <string name="build_line">Build %1$s · v%2$s</string>
+    <string name="release_tools_off">Release build: debug tools are compiled out.</string>
+    <string name="show_cutout">Show cutout</string>
+    <string name="cd_card">Test card: %1$s, %2$s tier</string>
+
+    <string name="panel_tier">Tier</string>
+    <string name="panel_finish">Finish</string>
+    <string name="panel_input">Input mode</string>
+    <string name="tier_street">Street</string>
+    <string name="tier_made">Made</string>
+    <string name="tier_kingpin">Kingpin</string>
+    <string name="tier_syndicate">Syndicate Boss</string>
+    <string name="finish_matte">Matte</string>
+    <string name="finish_sunset_holo">Sunset holo</string>
+    <string name="finish_note_s3">Shader arrives in session 3 — showing matte.</string>
+    <string name="input_touch">Touch</string>
+    <string name="input_sensor">Sensor</string>
+    <string name="input_scripted">Scripted</string>
+    <string name="input_note_s4">Tilt arrives in session 4.</string>
+    <string name="sensor_line_fmt">Rotation sensor: %1$s</string>
+    <string name="sensor_present">present</string>
+    <string name="sensor_absent">absent</string>
+
+    <string name="diagnostics_title">Diagnostics</string>
+    <string name="device_line_fmt">%1$s · API %2$d</string>
+    <string name="memory_class_fmt">Memory class: %1$d MB</string>
+    <string name="large_memory_class_fmt">Large memory class: %1$d MB</string>
+    <string name="low_ram_fmt">Low-RAM device: %1$s</string>
+    <string name="low_ram_yes">yes</string>
+    <string name="low_ram_no">no</string>
+    <string name="java_heap_fmt">Java heap: %1$.1f / %2$.1f MB</string>
+    <string name="native_heap_fmt">Native heap: %1$.1f MB (size %2$.1f MB)</string>
+    <string name="refresh">Refresh</string>
+    <string name="agsl_label">AGSL probe (API 33 baseline)</string>
+    <string name="agsl_ok">AGSL: compiled OK</string>
+    <string name="agsl_fail_fmt">AGSL: FAILED — %1$s</string>
 
     <string name="hud_show">Show HUD</string>
     <string name="hud_hide">Hide HUD</string>
