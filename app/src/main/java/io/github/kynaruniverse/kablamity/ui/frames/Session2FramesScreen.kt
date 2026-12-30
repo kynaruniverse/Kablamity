@@ -60,7 +60,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.toSp
 import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.config.Session1Assets
 import io.github.kynaruniverse.kablamity.config.Session1Layout
@@ -199,9 +198,11 @@ internal fun Session2FramesScreen(viewModel: SetupViewModel) {
                         text = stringResource(R.string.memory_diagnostics_title),
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    if (state.memoryClassMiB != null && state.maxHeapMiB != null) {
-                        Text(stringResource(R.string.memory_class_format, state.memoryClassMiB))
-                        Text(stringResource(R.string.memory_heap_format, state.maxHeapMiB))
+                    val memoryClassMiB = state.memoryClassMiB
+                    val maxHeapMiB = state.maxHeapMiB
+                    if (memoryClassMiB != null && maxHeapMiB != null) {
+                        Text(stringResource(R.string.memory_class_format, memoryClassMiB))
+                        Text(stringResource(R.string.memory_heap_format, maxHeapMiB))
                     } else {
                         Text(
                             text = stringResource(R.string.memory_pending),
@@ -557,15 +558,15 @@ private fun OutlinedAntonLine(
     offset: Dp,
     modifier: Modifier = Modifier,
 ) {
-    val outlineOffsets = listOf(
-        (-outlineWidth) to Dp.Zero,
-        outlineWidth to Dp.Zero,
-        Dp.Zero to (-outlineWidth),
-        Dp.Zero to outlineWidth,
-        (-outlineWidth) to (-outlineWidth),
-        outlineWidth to (-outlineWidth),
-        (-outlineWidth) to outlineWidth,
-        outlineWidth to outlineWidth,
+    val outlineOffsets: List<Pair<Dp, Dp>> = listOf(
+        Pair(-outlineWidth, 0.dp),
+        Pair(outlineWidth, 0.dp),
+        Pair(0.dp, -outlineWidth),
+        Pair(0.dp, outlineWidth),
+        Pair(-outlineWidth, -outlineWidth),
+        Pair(outlineWidth, -outlineWidth),
+        Pair(-outlineWidth, outlineWidth),
+        Pair(outlineWidth, outlineWidth),
     )
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         outlineOffsets.forEach { (x, y) ->
