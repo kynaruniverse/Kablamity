@@ -1,0 +1,13 @@
+{
+  "assets": [
+    { "path": "main/res/drawable/starter_art.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/drawable/cutout_cat.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/drawable/ornament_fan.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/drawable/ic_launcher_foreground.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/drawable/ic_splash.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/mipmap-anydpi-v26/ic_launcher.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "main/res/mipmap-anydpi-v26/ic_launcher_round.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "debugtools/res/drawable/ic_smoke_ok.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
+    { "path": "debugtools/res/drawable/ic_smoke_fail.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" }
+  ]
+}

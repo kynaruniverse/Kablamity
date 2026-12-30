@@ -70,3 +70,31 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   on AGP 8.13.0 / Gradle 8.13 / JDK 17 with SDK 36 on the runner. D-001 is now PINNED.
   Install-over (AC-01) is proven via a versionCode/versionName bump because
   docs-only pushes skip CI.
+
+- D-019 (OP-14 budget closed): run #15 measured Gradle wall 1m 40s / job total
+  2m 23s for debug + benchmark, warm caches, vs the 6-minute assumption. Billing
+  counts job time: ~700 runs/month fit the budget. 6 min stays as the planning number.
+- D-020: Workflow actions bumped to Node-24 lines: checkout@v5, setup-java@v5,
+  setup-gradle@v5, upload-artifact@v6, action-gh-release@v3 (v2 unmaintained).
+  Runner 2.338.2 exceeds the 2.327.1 minimum. Newer majors (checkout v6/v7,
+  setup-java v6) change behaviour; we pin the minimal Node-24 bump.
+
+- D-021 (session 0 CLOSED): all 17.1 done-when criteria met. EC-100 verified: R8 smoke
+  4x OK on the minified benchmark build. EC-128 verified: "Kablamity Bench" installs
+  beside the main app under .bench with separate data. Cold-start frames on the static
+  hello screen (52-354 ms debug, 94.6 ms benchmark, windows 1-5) are artefacts, not
+  measurements; NFR-01 numbers come only from the 17.2 protocol in session 4.
+  release-apk first tag run is outstanding but is not a session-0 gate.
+- D-022: fonts arrive via a one-off manual fetch-fonts workflow (same guarded
+  bot-commit pattern as bootstrap-wrapper); the four standing workflows of 2.4 are
+  unchanged. Source: google/fonts ofl/ (canonical, SIL OFL 1.1). Variable fonts are
+  used where the family ships variable-only (Inter, Oswald, Plus Jakarta Sans italic);
+  weights/italic selected via Compose FontVariation settings on API 33. Licence texts
+  live in assets/licences/ so the About screen can be generated from the manifest.
+- D-023: Phase-0 test artwork, cutout and ornament are original placeholder vectors in
+  res/drawable (not assets/) so they compile without binary files; owner-drawn finals
+  replace them per OP-02. Manifest sourceUrl for original work states "original work
+  created for Kablamity". Launcher/splash/smoke icons are also original placeholders.
+- D-024: H16 check scope = main assets/, res/font/, res/drawable/, mipmap-anydpi-v26/
+  and debugtools/res/drawable/. Manifest paths are relative to app/src. values/ and
+  xml/ config resources are not assets. Supersedes the assets/-relative schema of D-012.

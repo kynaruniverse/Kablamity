@@ -23,6 +23,8 @@ Actions → build-apk → Run workflow → tick `build_benchmark`. Installs besi
 app as “Kablamity Bench” with separate data. Frame-time claims are measured ONLY on
 this build (AC-04). The R8 smoke panel on its home screen must show 4× OK.
 
+## Session 1 fonts: Actions -> fetch-fonts -> Run workflow (once). Then PULL in Spck before pushing again.
+
 ## Release
 GitHub web → Releases → Draft new release → create tag `v0.0.1` → Publish.
 The tag push runs release-apk and attaches `Kablamity-v0.0.1.apk`.

@@ -125,11 +125,15 @@ dependencies {
 // Session 0 ships no assets; the check activates the moment assets/ is non-empty (session 1).
 tasks.register("checkAssetManifest") {
     doLast {
-        val assetsDir = file("src/main/assets")
-        if (!assetsDir.exists()) return@doLast
-        val files = assetsDir.walkTopDown().filter { it.isFile && it.name != "manifest.json" }.toList()
+        val srcDir = file("src")
+        val roots = listOf(
+            "main/assets", "main/res/font", "main/res/drawable",
+            "main/res/mipmap-anydpi-v26", "debugtools/res/drawable"
+        )
+        val files = roots.map { File(srcDir, it) }.filter { it.exists() }
+            .flatMap { it.walkTopDown().filter { f -> f.isFile && f.name != "manifest.json" } }
         if (files.isEmpty()) return@doLast
-        val manifest = File(assetsDir, "manifest.json")
+        val manifest = File(srcDir, "main/assets/manifest.json")
         if (!manifest.exists()) throw GradleException("H16: assets exist but assets/manifest.json is missing")
         val root = groovy.json.JsonSlurper().parseText(manifest.readText()) as? Map<*, *>
             ?: throw GradleException("H16: manifest.json must be a JSON object")
@@ -137,7 +141,7 @@ tasks.register("checkAssetManifest") {
         val byPath = entries.associateBy { it["path"] as? String ?: "" }
         val required = listOf("sourceUrl", "author", "licence", "date")
         val problems = files.mapNotNull { f ->
-            val rel = f.relativeTo(assetsDir).invariantSeparatorsPath
+            val rel = f.relativeTo(srcDir).invariantSeparatorsPath
             val entry = byPath[rel] ?: return@mapNotNull "missing manifest entry: $rel"
             val missing = required.filter { (entry[it] as? String).isNullOrBlank() }
             if (missing.isEmpty()) null else "$rel missing fields: ${missing.joinToString()}"

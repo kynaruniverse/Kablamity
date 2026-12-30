@@ -1,0 +1,95 @@
+name: fetch-fonts
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Re-fetch even if fonts already exist"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Guard against clobbering existing fonts
+        run: |
+          if ls app/src/main/res/font/*.ttf >/dev/null 2>&1 && [ "${{ inputs.force }}" != "true" ]; then
+            echo "::error::Fonts already exist. force=true only to replace them."
+            exit 1
+          fi
+      - name: Fetch five OFL fonts + licences from google/fonts, update asset manifest
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, datetime, sys
+
+          ROOT = os.environ["GITHUB_WORKSPACE"]
+          FONT_DIR = os.path.join(ROOT, "app/src/main/res/font")
+          LIC_DIR  = os.path.join(ROOT, "app/src/main/assets/licences")
+          MANIFEST = os.path.join(ROOT, "app/src/main/assets/manifest.json")
+          os.makedirs(FONT_DIR, exist_ok=True); os.makedirs(LIC_DIR, exist_ok=True)
+          TODAY = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+
+          # family dir in google/fonts, target resource name, want italic variant
+          FAMILIES = [
+              ("limelight",        "limelight_regular",                    False),
+              ("inter",            "inter_variable",                       False),
+              ("oswald",           "oswald_variable",                      False),
+              ("anton",            "anton_regular",                        False),
+              ("plusjakartasans",  "plus_jakarta_sans_italic_variable",    True),
+          ]
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "kablamity-fetch-fonts"})
+              return urllib.request.urlopen(req, timeout=60).read()
+
+          manifest = json.load(open(MANIFEST))
+          entries = {e["path"]: e for e in manifest["assets"]}
+
+          for family, target, italic in FAMILIES:
+              api = f"https://api.github.com/repos/google/fonts/contents/ofl/{family}"
+              names = [f["name"] for f in json.loads(get(api))]
+              ttfs = [n for n in names if n.endswith(".ttf")]
+              var = sorted(n for n in ttfs if "[" in n and (("Italic" in n) == italic))
+              static = sorted(n for n in ttfs if "[" not in n and (("Italic" in n) == italic)
+                              and ("Regular" in n or "Italic" in n))
+              chosen = (var or static or [None])[0]
+              if not chosen:
+                  sys.exit(f"::error::No suitable .ttf for {family}; dir contains: {ttfs}")
+              raw = "https://raw.githubusercontent.com/google/fonts/main/ofl/" + family + "/" + urllib.parse.quote(chosen)
+              data = get(raw)
+              open(os.path.join(FONT_DIR, target + ".ttf"), "wb").write(data)
+              ofl = get("https://raw.githubusercontent.com/google/fonts/main/ofl/" + family + "/OFL.txt").decode("utf-8")
+              lic_name = f"ofl_{family}.txt"
+              open(os.path.join(LIC_DIR, lic_name), "w").write(ofl)
+              author = next((l.strip() for l in ofl.splitlines() if "Copyright" in l), "see OFL.txt")
+              for path in (f"main/res/font/{target}.ttf", f"main/assets/licences/{lic_name}"):
+                  entries[path] = {"path": path, "sourceUrl": raw, "author": author,
+                                   "licence": "SIL OFL 1.1", "date": TODAY}
+              print(f"{family}: {chosen} -> {target}.ttf ({len(data)} bytes)")
+
+          manifest["assets"] = [entries[k] for k in sorted(entries)]
+          json.dump(manifest, open(MANIFEST, "w"), indent=2, ensure_ascii=False)
+          print("manifest entries:", len(manifest["assets"]))
+          PY
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/src/main/res/font app/src/main/assets
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -m "assets: fetch five OFL fonts + licence texts, update manifest (fetch-fonts, H15/H16)"
+            git push
+          fi
+      - name: Next steps
+        run: |
+          {
+            echo "## Fonts landed"
+            echo "1. PULL in Spck before your next push (bot commit is on GitHub, not on your phone)."
+            echo "2. Next push builds with fonts; checkAssetManifest verifies every entry (H16)."
+          } >> "$GITHUB_STEP_SUMMARY"
