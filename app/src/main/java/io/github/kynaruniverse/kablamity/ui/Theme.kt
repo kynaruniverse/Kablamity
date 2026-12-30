@@ -5,6 +5,7 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -30,6 +31,8 @@ object AppTokens {
 }
 
 // Variable fonts: weights selected via FontVariation on API 33 (D-026).
+// FontVariation is @ExperimentalTextApi; opted in at this one use site (D-031).
+@OptIn(ExperimentalTextApi::class)
 private val Inter = FontFamily(
     Font(
         R.font.inter_variable,

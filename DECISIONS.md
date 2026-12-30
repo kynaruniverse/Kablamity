@@ -120,3 +120,9 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   (resId, weight, style, loadingStrategy, variationSettings) — variationSettings is
   NOT the 4th positional slot (it is on the asset/file overloads). Always pass
   variationSettings as a named argument. Fixed both Inter Font() calls.
+- D-031 (session-1 finding): Compose variable-font APIs (FontVariation.Settings,
+  FontVariation.weight, and the resource Font overload taking variationSettings)
+  are @ExperimentalTextApi — Kotlin errors without opt-in. Added
+  @OptIn(ExperimentalTextApi::class) on the Inter font family only, not module-wide.
+  Safe because the Compose BOM is pinned (D-018). Chains with D-030: for resource
+  fonts, variationSettings must be a named argument AND opted in.
