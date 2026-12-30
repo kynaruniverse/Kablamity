@@ -1,13 +1,137 @@
 {
   "assets": [
-    { "path": "main/res/drawable/starter_art.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/drawable/cutout_cat.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/drawable/ornament_fan.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/drawable/ic_launcher_foreground.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/drawable/ic_splash.xml", "sourceUrl": "original work created for Kablamity (placeholder, OP-02)", "author": "Kablamity project (AI-assisted, owner-reviewed)", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/mipmap-anydpi-v26/ic_launcher.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "main/res/mipmap-anydpi-v26/ic_launcher_round.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "debugtools/res/drawable/ic_smoke_ok.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
-    { "path": "debugtools/res/drawable/ic_smoke_fail.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" }
+    {
+      "path": "debugtools/res/drawable/ic_smoke_fail.xml",
+      "sourceUrl": "original work created for Kablamity",
+      "author": "Kablamity project",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "debugtools/res/drawable/ic_smoke_ok.xml",
+      "sourceUrl": "original work created for Kablamity",
+      "author": "Kablamity project",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/assets/licences/ofl_anton.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+      "author": "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/assets/licences/ofl_inter.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "author": "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/assets/licences/ofl_limelight.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/limelight/Limelight-Regular.ttf",
+      "author": "Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/assets/licences/ofl_oswald.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf",
+      "author": "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/assets/licences/ofl_plusjakartasans.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans-Italic%5Bwght%5D.ttf",
+      "author": "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/drawable/cutout_cat.xml",
+      "sourceUrl": "original work created for Kablamity (placeholder, OP-02)",
+      "author": "Kablamity project (AI-assisted, owner-reviewed)",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/drawable/ic_launcher_foreground.xml",
+      "sourceUrl": "original work created for Kablamity (placeholder, OP-02)",
+      "author": "Kablamity project (AI-assisted, owner-reviewed)",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/drawable/ic_splash.xml",
+      "sourceUrl": "original work created for Kablamity (placeholder, OP-02)",
+      "author": "Kablamity project (AI-assisted, owner-reviewed)",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/drawable/ornament_fan.xml",
+      "sourceUrl": "original work created for Kablamity (placeholder, OP-02)",
+      "author": "Kablamity project (AI-assisted, owner-reviewed)",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/drawable/starter_art.xml",
+      "sourceUrl": "original work created for Kablamity (placeholder, OP-02)",
+      "author": "Kablamity project (AI-assisted, owner-reviewed)",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/font/anton_regular.ttf",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+      "author": "Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/font/inter_variable.ttf",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf",
+      "author": "Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/font/limelight_regular.ttf",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/limelight/Limelight-Regular.ttf",
+      "author": "Copyright (c) 2011 by Sorkin Type Co (www.sorkintype.com),",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/font/oswald_variable.ttf",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf",
+      "author": "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/font/plus_jakarta_sans_italic_variable.ttf",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/PlusJakartaSans-Italic%5Bwght%5D.ttf",
+      "author": "Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)",
+      "licence": "SIL OFL 1.1",
+      "date": "2026-12-30"
+    },
+    {
+      "path": "main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sourceUrl": "original work created for Kablamity",
+      "author": "Kablamity project",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    },
+    {
+      "path": "main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
+      "sourceUrl": "original work created for Kablamity",
+      "author": "Kablamity project",
+      "licence": "CC0-1.0",
+      "date": "2026-12-31"
+    }
   ]
 }
