@@ -1,0 +1,47 @@
+name: bootstrap-wrapper
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerate even if gradlew already exists"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  wrapper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Guard against clobbering an existing wrapper
+        run: |
+          if [ -f gradlew ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "::error::gradlew already exists. Use force=true only if the wrapper is broken."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Generate wrapper with Gradle 8.13 (never hand-downloaded, spec 2.4)
+        run: |
+          set -euo pipefail
+          TMP=$(mktemp -d)
+          cd "$TMP"
+          curl -fsSLO https://services.gradle.org/distributions/gradle-8.13-bin.zip
+          SHA=$(curl -fsSL https://services.gradle.org/distributions/gradle-8.13-bin.zip.sha256)
+          echo "$SHA  gradle-8.13-bin.zip" | sha256sum -c -
+          unzip -q gradle-8.13-bin.zip
+          ./gradle-8.13/bin/gradle wrapper --gradle-version 8.13 --distribution-type bin \
+            --gradle-distribution-sha256-sum "$SHA" --no-daemon -q
+          cp -r gradle gradlew gradlew.bat "$GITHUB_WORKSPACE/"
+          chmod +x "$GITHUB_WORKSPACE/gradlew"
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gradle gradlew gradlew.bat
+          git commit -m "ci: generate Gradle 8.13 wrapper (bootstrap-wrapper, spec 2.4)"
+          git push

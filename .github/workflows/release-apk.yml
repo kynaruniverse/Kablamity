@@ -1,0 +1,33 @@
+name: release-apk
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enforce BX-6 keystore order
+        run: |
+          if [ ! -f keystore/kablamity-debug.jks ]; then
+            echo "::error::keystore/kablamity-debug.jks missing (BX-6)."; exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: true
+      - name: Assemble release
+        run: ./gradlew :app:assembleRelease --stacktrace
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/*.apk "Kablamity-${{ github.ref_name }}.apk"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: Kablamity-${{ github.ref_name }}.apk
+          generate_release_notes: true
+          fail_on_unmatched_files: true

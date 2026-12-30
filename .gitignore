@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+# The Gradle wrapper jar and keystore/kablamity-debug.jks are committed ON PURPOSE.
+# Never add *.jar or keystore/ here (spec 2.4).

@@ -1,0 +1,75 @@
+name: build-apk
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+  workflow_dispatch:
+    inputs:
+      build_benchmark:
+        description: "Also build the benchmark APK (manual only, spec 2.3 rule 4)"
+        type: boolean
+        default: false
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record start time
+        run: echo "START_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Enforce BX-6 keystore order
+        run: |
+          if [ ! -f keystore/kablamity-debug.jks ]; then
+            echo "::error::keystore/kablamity-debug.jks missing. Run create-keystore, commit the artifact, then rebuild (spec 2.4 / BX-6)."
+            exit 1
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: true
+      - name: Assemble debug
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Assemble benchmark (manual dispatch only)
+        if: github.event_name == 'workflow_dispatch' && inputs.build_benchmark
+        run: ./gradlew :app:assembleBenchmark --stacktrace
+      - name: Merged-manifest guard (H5 / H17 / BX-5 / AC-03)
+        run: |
+          MANIFEST=$(find app/build/intermediates/merged_manifests -name AndroidManifest.xml | head -n 1)
+          echo "Merged manifest: $MANIFEST"
+          grep -o 'uses-permission[^/]*' "$MANIFEST" || true
+          if grep -qE 'android\.permission\.(INTERNET|FOREGROUND_SERVICE)' "$MANIFEST"; then
+            echo "::error::Forbidden permission in merged manifest."; exit 1
+          fi
+          if ! grep -q 'allowBackup="false"' "$MANIFEST"; then
+            echo "::error::allowBackup must be false (BX-5)."; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kablamity-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 3
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch' && inputs.build_benchmark
+        with:
+          name: kablamity-benchmark-apk
+          path: app/build/outputs/apk/benchmark/*.apk
+          retention-days: 3
+          if-no-files-found: error
+      - name: Build minutes (OP-14)
+        if: always()
+        run: |
+          END=$(date +%s)
+          D=$((END - START_EPOCH))
+          printf 'Build wall time: %dm %02ds (spec assumption: 6 min, UNVERIFIED)\n' $((D / 60)) $((D % 60)) >> "$GITHUB_STEP_SUMMARY"

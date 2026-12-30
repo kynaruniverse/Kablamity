@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kablamity</string>
+    <string name="hello_phase">Phase 0 · Session 0 — pipeline check</string>
+    <string name="hello_body">If you can read this on the phone, the pipeline works.</string>
+    <string name="hello_build">Build %1$s · v%2$s</string>
+    <string name="hello_release_tools_off">Release build: debug tools are compiled out.</string>
+
+    <string name="hud_show">Show HUD</string>
+    <string name="hud_hide">Hide HUD</string>
+    <string name="hud_title">HUD · %1$s</string>
+    <string name="hud_waiting">Waiting for frames…</string>
+    <string name="hud_line_hz">%1$.0f Hz · deadline %2$.1f ms</string>
+    <string name="hud_line_frame">frame %1$.1f ms · overrun %2$+.1f ms</string>
+    <string name="hud_line_p95">p95 overrun %1$+.1f ms · window %2$d</string>
+    <string name="hud_line_drop">dropped %1$d / %2$d</string>
+    <string name="hud_line_thermal">thermal %1$s</string>
+
+    <string name="smoke_title">R8 smoke — minified-build check</string>
+    <string name="smoke_name_serialization">kotlinx.serialization</string>
+    <string name="smoke_name_hilt">Hilt</string>
+    <string name="smoke_name_room">Room</string>
+    <string name="smoke_name_work">WorkManager</string>
+    <string name="smoke_ok_fmt">%1$s: OK</string>
+    <string name="smoke_fail_fmt">%1$s: FAILED — %2$s</string>
+    <string name="smoke_running_fmt">%1$s: running…</string>
+    <string name="cd_smoke_ok">Check passed</string>
+    <string name="cd_smoke_fail">Check failed</string>
+</resources>
