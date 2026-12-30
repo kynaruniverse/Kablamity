@@ -54,3 +54,11 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   so libs.versions.toml is preserved (plain cp -r would nest gradle/gradle).
   The first automatic build-apk run failed at the BX-6 keystore guard before the
   keystore existed — expected behaviour, not a defect.
+
+- D-017 (session-0 finding): Material3 1.4.0 (Compose BOM 2025.10.01) no longer
+  depends on material-icons-core, and the material-icons artifacts are deprecated
+  in favour of Material Symbols. Rather than add a deprecated dependency for two
+  glyphs, the R8 smoke panel uses hand-drawn vector drawables in
+  src/debugtools/res (wired into debug + benchmark source sets). Real Material
+  Symbols assets arrive with the session-2 UI work. First-build log also showed:
+  wrapper validation green, KSP/Room/Hilt green, SDK 36 present, ~2 min cold build.

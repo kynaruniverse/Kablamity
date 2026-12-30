@@ -64,10 +64,16 @@ android {
         buildTypes.configureEach { signingConfig = signingConfigs.getByName("stableDebug") }
     }
 
-    // 2.3 rule 3: one debugtools source set shared by debug + benchmark; release has a no-op stub.
+// 2.3 rule 3: one debugtools source set shared by debug + benchmark; release has a no-op stub.
     sourceSets {
-        getByName("debug").java.srcDir("src/debugtools/java")
-        getByName("benchmark").java.srcDir("src/debugtools/java")
+        getByName("debug") {
+            java.srcDir("src/debugtools/java")
+            res.srcDir("src/debugtools/res")
+        }
+        getByName("benchmark") {
+            java.srcDir("src/debugtools/java")
+            res.srcDir("src/debugtools/res")
+        }
     }
 
     buildFeatures {

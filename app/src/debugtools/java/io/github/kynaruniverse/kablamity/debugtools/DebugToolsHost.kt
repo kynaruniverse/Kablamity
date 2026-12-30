@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kynaruniverse.kablamity.R
@@ -82,7 +80,9 @@ private fun SmokeRow(result: SmokeResult) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         if (result.status != SmokeStatus.RUNNING) {
             Icon(
-                imageVector = if (result.status == SmokeStatus.OK) Icons.Outlined.CheckCircle else Icons.Outlined.Warning,
+                painter = painterResource(
+                    if (result.status == SmokeStatus.OK) R.drawable.ic_smoke_ok else R.drawable.ic_smoke_fail
+                ),
                 contentDescription = stringResource(
                     if (result.status == SmokeStatus.OK) R.string.cd_smoke_ok else R.string.cd_smoke_fail
                 ),
