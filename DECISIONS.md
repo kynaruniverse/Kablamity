@@ -132,3 +132,24 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   values must be written half(x). This rule applies to every session-3 finish
   shader. The failure incidentally verified the ERR-40 contract on the S20 FE:
   visible icon + text, no crash. Probe corrected; driver compile expected green.
+- D-033 (OP-02 partial, session 2): corner construction — per corner, a 45-degree
+  chamfer with cornerCut legs where the staircase meets one edge, then cornerSteps
+  steps (stepLength along, stepDepth inward) descending to the other edge; corners
+  mirrored for bilateral symmetry. All 6.2 numbers unchanged. Owner judges "four
+  steps beside 0.70 mm ink" on device this session.
+- D-034: inner band edge = same staircase on the rect inset by borderWidth
+  (parallel stepped band; a true inward offset would swallow steps smaller than
+  the band). Trim line k = same path inset borderWidth - k*trimGap, stroked
+  trimLineWidth. Art window stays a plain rect clip; per-tier window shapes OP-02.
+- D-035: standard titles text-on-dark on the twilight inner fill; Syndicate title
+  white fill, ink outline at tier inkOutline (0.70 mm), 3D offset copy at
+  +0.35/+0.35 mm. Fit per 7.6: 0.25 pt steps 14->9, line height 1.25 (1.15 at
+  floor), balanced word-boundary split for stacked, ellipsize + icon/text chip at
+  floor (EC-021). Long-title test string is exactly 40 chars (DM-01 limit).
+- D-036: session-2 grid = 12 tiles (3 per tier, fixed mixed order), grayscale via
+  luminance/saturation-0, tile width exactly 120 physical px per 6.5; pip diameter
+  floor 10 px enforced in the renderer. Neon = layered translucent strokes
+  (outer 0.18 alpha, inner 0.30, core solid), no blur; session 4 compares.
+  Marquee dots centred on band centrelines, clear of corner extent + 2 mm.
+- D-037: versionCode 4 / versionName 0.0.4. Session 1 CLOSED: AGSL probe green
+  after D-032; ERR-40 contract verified on device.

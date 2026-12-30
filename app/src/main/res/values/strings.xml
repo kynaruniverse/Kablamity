@@ -59,4 +59,12 @@
     <string name="smoke_running_fmt">%1$s: running…</string>
     <string name="cd_smoke_ok">Check passed</string>
     <string name="cd_smoke_fail">Check failed</string>
+    <string name="long_title">Long title (40 chars)</string>
+    <string name="title_overflow">Title does not fit at 9 pt. It was shortened.</string>
+    <string name="cd_overflow">Overflow warning</string>
+    <string name="grid_title">Tier grid — grayscale, 120 px</string>
+    <string name="grid_hint">Name each tier from the silhouette alone, without counting pip sides.</string>
+    <string name="topbar_title">Top-bar check (OP-07)</string>
+    <string name="topbar_limelight_label">Limelight 22 sp (current)</string>
+    <string name="topbar_oswald_label">Oswald 22 sp (fallback)</string>
 </resources>

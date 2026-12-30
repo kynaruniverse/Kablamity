@@ -7,6 +7,7 @@
       "licence": "CC0-1.0",
       "date": "2026-12-31"
     },
+    { "path": "main/res/drawable/ic_overflow.xml", "sourceUrl": "original work created for Kablamity", "author": "Kablamity project", "licence": "CC0-1.0", "date": "2026-12-31" },
     {
       "path": "debugtools/res/drawable/ic_smoke_ok.xml",
       "sourceUrl": "original work created for Kablamity",

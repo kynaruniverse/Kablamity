@@ -40,9 +40,15 @@ import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.data.StarterContent
 import io.github.kynaruniverse.kablamity.debugtools.DebugDiagnostics
 import io.github.kynaruniverse.kablamity.debugtools.DebugToolsHost
-import io.github.kynaruniverse.kablamity.render.Phase0Card
 import io.github.kynaruniverse.kablamity.tokens.Finishes
 import io.github.kynaruniverse.kablamity.tokens.Tiers
+import androidx.compose.ui.platform.LocalDensity,
+import androidx.compose.foundation.layout.width,
+import androidx.compose.ui.text.font.Font,
+import androidx.compose.ui.text.font.FontFamily,
+import androidx.compose.ui.unit.sp, 
+import io.github.kynaruniverse.kablamity.render.CardOptions,
+import io.github.kynaruniverse.kablamity.render.TestCard
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -51,6 +57,7 @@ fun Phase0Screen() {
     var tierId by rememberSaveable { mutableStateOf(Tiers.Street.id) }
     var finishId by rememberSaveable { mutableStateOf(Finishes.MATTE) }
     var inputMode by rememberSaveable { mutableStateOf("touch") }
+    var longTitle by rememberSaveable { mutableStateOf(false) }
     var showCutout by rememberSaveable { mutableStateOf(true) }
     val tier = Tiers.byId(tierId)
     val sensorPresent = remember {
@@ -79,18 +86,18 @@ fun Phase0Screen() {
                     color = MaterialTheme.colorScheme.secondary
                 )
                 val cardCd = stringResource(R.string.cd_card, StarterContent.TITLE, stringResource(tier.nameRes))
-                Box(
-                    Modifier
+                TestCard(
+                    tier = tier,
+                    opts = CardOptions(longTitle = longTitle, showCutout = showCutout, grayscale = false),
+                    showFitChip = true,
+                    modifier = Modifier
                         .widthIn(max = 420.dp)
                         .fillMaxWidth()
-                        .aspectRatio(StarterContent.TRIM_W_MM / StarterContent.TRIM_H_MM)
                         .semantics { contentDescription = cardCd }
-                ) {
-                    Phase0Card(tier, showCutout, Modifier.fillMaxSize())
-                }
+                )
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Switch(checked = showCutout, onCheckedChange = { showCutout = it })
-                    Text(stringResource(R.string.show_cutout), style = MaterialTheme.typography.bodyLarge)
+                    Switch(checked = longTitle, onCheckedChange = { longTitle = it })
+                    Text(stringResource(R.string.long_title), style = MaterialTheme.typography.bodyLarge)
                 }
 
                 Text(stringResource(R.string.panel_tier), style = MaterialTheme.typography.titleMedium)
@@ -148,6 +155,40 @@ fun Phase0Screen() {
                     stringResource(R.string.input_note_s4),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                
+                Text(stringResource(R.string.grid_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.grid_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                val tileW = with(LocalDensity.current) { 120f.toDp() }   // 6.5: cues computed at 120 px
+                val gridOrder = listOf(
+                    Tiers.Street, Tiers.Made, Tiers.Kingpin,
+                    Tiers.Syndicate, Tiers.Made, Tiers.Syndicate,
+                    Tiers.Street, Tiers.Kingpin, Tiers.Syndicate,
+                    Tiers.Street, Tiers.Kingpin, Tiers.Made
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    gridOrder.chunked(3).forEach { rowTiers ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            rowTiers.forEach { t ->
+                                TestCard(
+                                    tier = t,
+                                    opts = CardOptions(longTitle = false, showCutout = t.id == "syndicate", grayscale = true),
+                                    showFitChip = false,
+                                    modifier = Modifier.width(tileW)
+                                )
+                            }
+                        }
+                    }
+                }
+
+                Text(stringResource(R.string.topbar_title), style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.topbar_limelight_label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.topbar_oswald_label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.app_name),
+                    fontFamily = remember { FontFamily(Font(R.font.oswald_variable)) },
+                    fontSize = 22.sp
                 )
 
                 DebugDiagnostics()
