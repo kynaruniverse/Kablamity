@@ -61,8 +61,9 @@ private fun readMemory(context: Context): MemorySnapshot {
     return snap
 }
 
+// AGSL has no half-literal suffix: half(0.8), never 0.8h (session-1 finding, D-032).
 private const val AGSL_SOURCE =
-    "half4 main(float2 coord) { return half4(half(coord.x / 200.0), half(coord.y / 100.0), 0.8h, 1.0h); }"
+    "half4 main(float2 coord) { return half4(half(coord.x / 200.0), half(coord.y / 100.0), half(0.8), half(1.0)); }"
 
 /** Session 1: API 33 AGSL baseline probe. Returns (shader, error). */
 private fun probeAgsl(): Pair<RuntimeShader?, String?> = try {

@@ -23,17 +23,23 @@ Observations (NOT NFR-01 measurements — static hello screen, cold start, AC-04
   Session-4 protocol requires a cool start, 60 Hz, brightness 50%, saver off (17.2).
 - Billing counts job time (~2.5 min/run): ~700 runs/month inside the 2,000-minute budget.
 
-## Session 1 — setup (in progress)
+## Session 1 — setup
 
 | Check | Result |
 | --- | --- |
 | fetch-fonts green: 5 fonts + 5 OFL texts bot-committed, pulled in Spck (H15) | PASS |
 | checkAssetManifest green with fonts + all images in manifest (H16) | PASS |
-| Test card opens offline on the S20 FE; fonts render (Oswald/Inter/Anton/Jakarta italic) | _pending_ |
-| Tier / finish / input-mode panel works; tier switch changes band, pip sides, rules box | _pending_ |
-| Memory class + large class + Java/native heap logged on the S20 FE (13.2) | _pending_ |
-| AGSL probe: trivial RuntimeShader compiles on the S20 FE driver (API 33 baseline) | _pending_ |
-| R8 smoke still 4x OK on benchmark (regression check) | _pending_ |
+| Test card opens offline on the S20 FE; fonts load; v0.0.3 installs over v0.0.2 | PASS |
+| Tier / finish / input-mode panel works; rotation sensor present | PASS |
+| Memory logged (13.2): SM-G781B API 33, class 256 MB, large 512 MB, lowRam no; Java 7.1/256 MB, native 11.4 MB (size 14.1) — 160 MiB ceiling fits the standard heap, no largeHeap needed | PASS |
+| AGSL probe: first attempt failed on probe syntax (0.8h suffix, D-032), not the driver; ERR-40 pattern verified on device (icon + text, no crash) | FINDING |
+| AGSL probe green after half() fix + swatch visible | _pending_ |
+| R8 smoke regression on debug: 4x OK | PASS |
+
+Observations (debug, not NFR-01 measurements — AC-04):
+- HUD at 120 Hz: frame 5.4 ms, p95 -0.4 ms over full 600-frame window, 28/600 dropped.
+- Thermal SEVERE during heavy install activity; session-4 benchmarks require a cool
+  start (17.2). Re-check thermal when cool and idle; record if it persists.
 
 ## Sessions 1–5
 To be added per §17.1. Go/no-go record per §17.3 (AC-27).

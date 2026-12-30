@@ -126,3 +126,9 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   @OptIn(ExperimentalTextApi::class) on the Inter font family only, not module-wide.
   Safe because the Compose BOM is pinned (D-018). Chains with D-030: for resource
   fonts, variationSettings must be a named argument AND opted in.
+
+- D-032 (session-1 finding): AGSL rejects half-literal suffixes (0.8h) at parse
+  time — the probe failed with a syntax error, NOT a driver failure. All half
+  values must be written half(x). This rule applies to every session-3 finish
+  shader. The failure incidentally verified the ERR-40 contract on the S20 FE:
+  visible icon + text, no crash. Probe corrected; driver compile expected green.
