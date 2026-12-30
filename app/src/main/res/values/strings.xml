@@ -69,4 +69,21 @@
     <string name="licenses_loading">Loading asset license information.</string>
     <string name="licenses_load_failed">Asset license information could not be loaded.</string>
     <string name="close">Close</string>
+    <string name="session2_screen_title">Phase 0 — Frames</string>
+    <string name="session2_intro">Offline static preview only. No editor, database, shaders, sensors, or export.</string>
+    <string name="session2_grid_heading">Four tier frames — grayscale</string>
+    <string name="session2_visual_review_note">OP-02 (frame geometry) and OP-07 (Limelight top-bar legibility) remain open for phone review. Limelight is shown at 22 sp; record whether it is clear before choosing the Oswald fallback.</string>
+    <string name="session2_card_accessibility">%1$s frame, %2$d corner steps, %3$d-sided pip. Static grayscale preview.</string>
+    <string name="session2_geometry_caption">Steps: %1$d · pip: %2$d sides · trim lines: %3$d</string>
+    <string name="session2_long_oswald_title">Neon Alley Cat: Little Havana</string>
+    <string name="session2_title_fit">Oswald long title fits one line at %1$s pt.</string>
+    <string name="session2_title_pending">Checking Oswald title fit from 14 pt.</string>
+    <string name="session2_title_overflow">Oswald title still overflows at the 9 pt floor; review the fit.</string>
+    <string name="session2_anton_check">Outlined Anton title — two stacked lines at the 9 pt floor.</string>
+    <string name="session2_syndicate_title_line_one">Syndicate Boss</string>
+    <string name="session2_syndicate_title_line_two">Nightfall</string>
+    <string name="session2_sample_type_line">CHARACTER · ALLEY</string>
+    <string name="session2_sample_rules">When this card enters play, draw a card. If you control a Made card, this character gets +1.</string>
+    <string name="session2_sample_stat_label">ATK</string>
+    <string name="session2_sample_stat_value">99</string>
 </resources>

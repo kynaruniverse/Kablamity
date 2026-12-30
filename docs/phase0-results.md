@@ -26,7 +26,11 @@ This log is the evidence record for Phase 0 acceptance checks. Do not enter esti
 
 ## Session 1 — Setup
 
-No Android build or phone test has been verified for Session 1 in this log. Record the GitHub Actions run and phone result after the owner tests the staged commits.
+| Date (UTC) | Commit | Workflow / variant | Result | Runner / device | Duration (min) | Notes / link |
+|---|---|---|---|---|---:|---|
+| 2026-12-29 | Not provided | `build-apk` / debug | **Owner-reported pass:** Actions green; APK installed; all requested Session 1 phone checks passed. | Not provided | Not provided | User report; workflow URL and run metadata were not supplied. Not independently verified. |
+
+The reported checks cover the Session 1 setup acceptance items the owner tested; no commit hash, runner, phone model/Android version, workflow duration, or run link was provided. Do not treat this as independent CI or device verification.
 
 ## Later Phase 0 sessions
 
