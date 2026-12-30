@@ -18,8 +18,8 @@ android {
         applicationId = "io.github.kynaruniverse.kablamity"   // permanent (1.1)
         minSdk = 33                                            // H2: the S20 FE is floor and ceiling
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.0.1"
+        versionCode = 2
+        versionName = "0.0.2"
     }
 
     // BX-6: the stable debug keystore is committed BEFORE the first build.
