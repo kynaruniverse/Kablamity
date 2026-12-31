@@ -45,12 +45,17 @@ import io.github.kynaruniverse.kablamity.tokens.PipGeometry
 import io.github.kynaruniverse.kablamity.tokens.TierSpec
 import kotlin.math.max
 import kotlin.math.min
+import androidx.compose.ui.graphics.ShaderBrush,
+import androidx.compose.ui.graphics.BlendMode,
+import androidx.compose.ui.graphics.drawscope.ClipOp
+import io.github.kynaruniverse.kablamity.tokens.FinishRegistry
 
 data class TitleFit(val sizePt: Float, val lines: List<String>, val overflow: Boolean, val lineHPx: Float)
 
 class CardAssets(
     val oswald: Typeface, val anton: Typeface, val inter: Typeface, val italic: Typeface,
-    val art: Painter, val cutout: Painter, val ornament: Painter
+    val art: Painter, val cutout: Painter, val ornament: Painter,
+    val holo: android.graphics.RuntimeShader?
 )
 
 data class CardOptions(val longTitle: Boolean, val showCutout: Boolean, val grayscale: Boolean)
@@ -104,7 +109,7 @@ private fun Color.argbInt(): Int = android.graphics.Color.argb(
 )
 
 /** H3 seed: one draw function serves the big card and every grid tile. Geometry only (session 2). */
-fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions, fit: TitleFit) {
+fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions, fit: TitleFit, finishId: String) {
     val pxPerMm = size.width / StarterContent.TRIM_W_MM
     fun mm(v: Float) = v * pxPerMm
     fun pt(v: Float) = mm(v * StarterContent.PT_TO_MM)
@@ -174,7 +179,41 @@ fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions
     translate(mm(textX), mm(bw + (nameH - 5f) / 2f)) {
         with(assets.ornament) { draw(Size(mm(5f), mm(5f)), colorFilter = grayFilter) }
     }
+    
+    if (opts.showCutout && tier.breakoutTopMm > 0f) {
+        val cw = mm(w - 2 * bw + 2 * tier.breakoutSideMm)
+        val ch = mm(artBottom - (artTop - tier.breakoutTopMm))
+        val s = min(cw, ch)
+        translate(mm(bw - tier.breakoutSideMm) + (cw - s) / 2f, mm(artTop - tier.breakoutTopMm)) {
+            with(assets.cutout) { draw(Size(s, s), colorFilter = grayFilter) }
+        }
+    }
 
+// ---- Finish layer (9.5 order: above frame+art, below protected text/pip) ----
+    when (finishId) {
+        "sunsetHolo" -> assets.holo?.let { sh ->
+            sh.setFloatUniform("iResolution", size.width, size.height)
+            sh.setFloatUniform("iTilt", 0f, 0f)
+            sh.setFloatUniform("iTime", 0f)
+            sh.setFloatUniform("iIntensity", 0.8f)
+            sh.setFloatUniform("iAngle", 90f)
+            sh.setFloatUniform("iScale", 3f)
+            sh.setFloatUniform("iSparkle", 0.35f)
+            sh.setFloatUniform("iSeed", 7f)
+            clipPath(outer) {
+                clipRect(mm(bw), mm(artTop), mm(w - bw), mm(artBottom), ClipOp.Difference) {
+                    drawRect(brush = ShaderBrush(sh), blendMode = BlendMode.Softlight, alpha = 0.85f)
+                }
+            }
+        }
+        "gilded" -> {
+            clipPath(outer) {
+                drawRect(g(Color(0xFFE8C25A)), blendMode = BlendMode.Softlight, alpha = 0.55f)
+                drawRect(g(Color(0xFFFFF0B0)), alpha = 0.10f)
+            }
+        }
+    }
+    
     drawIntoCanvas { canvas ->
         val c = canvas.nativeCanvas
         fun paint(tf: Typeface, sizePx: Float, color: Color, align: Paint.Align = Paint.Align.LEFT) =
@@ -210,16 +249,6 @@ fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions
             drawRect(ink, topLeft = Offset(mm(x), mm(footerTop)), size = Size(mm(9f), mm(5f)), style = Stroke(mm(0.3f)))
             c.drawText(label, mm(x + 1f), baseline(footerTop, 5f, paint(assets.inter, pt(6f), onBand)), paint(assets.inter, pt(6f), onBand))
             c.drawText(value, mm(x + 8f), baseline(footerTop, 5f, paint(assets.anton, pt(11f), onBand, Paint.Align.RIGHT)), paint(assets.anton, pt(11f), onBand, Paint.Align.RIGHT))
-        }
-    }
-
-    // Syndicate breakout: cutout over the frame, 6.0 mm above window top, 2.0 mm at sides (simulated, V3 proper).
-    if (opts.showCutout && tier.breakoutTopMm > 0f) {
-        val cw = mm(w - 2 * bw + 2 * tier.breakoutSideMm)
-        val ch = mm(artBottom - (artTop - tier.breakoutTopMm))
-        val s = min(cw, ch)
-        translate(mm(bw - tier.breakoutSideMm) + (cw - s) / 2f, mm(artTop - tier.breakoutTopMm)) {
-            with(assets.cutout) { draw(Size(s, s), colorFilter = grayFilter) }
         }
     }
 
@@ -261,6 +290,11 @@ fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions
     val cx = mm(w - PipGeometry.CENTRE_INSET_MM)
     val cy = mm(h - PipGeometry.CENTRE_INSET_MM)
     val r = max(mm(tier.pipDiameterMm / 2f), PipGeometry.THUMB_PIP_MIN_PX / 2f)
+    if (finishId == "gilded" || finishId == "blackMarket") {
+        val star = FramePaths.starburst(cx, cy, mm(3.5f), mm(0.9f))
+        drawPath(star, g(Color(0xFFD4AF37)))
+        drawPath(star, ink, style = Stroke(mm(0.5f)))
+    }
     val pip = FramePaths.pipPath(cx, cy, r, tier.pipSides)
     drawPath(pip, g(tier.pipFill))
     drawPath(pip, ink, style = Stroke(mm(PipGeometry.PLATE_STROKE_MM)))
@@ -271,6 +305,7 @@ fun TestCard(
     tier: TierSpec,
     opts: CardOptions,
     showFitChip: Boolean,
+    resolved: FinishRegistry.Resolved,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -278,12 +313,14 @@ fun TestCard(
     val anton = remember { ResourcesCompat.getFont(context, R.font.anton_regular)!! }
     val inter = remember { ResourcesCompat.getFont(context, R.font.inter_variable)!! }
     val italic = remember { ResourcesCompat.getFont(context, R.font.plus_jakarta_sans_italic_variable)!! }
-    // painterResource is @Composable: call it in the composable body, never inside remember { } (D-038).
     val art = painterResource(R.drawable.starter_art)
     val cutout = painterResource(R.drawable.cutout_cat)
     val ornament = painterResource(R.drawable.ornament_fan)
-    val assets = remember(oswald, anton, inter, italic, art, cutout, ornament) {
-        CardAssets(oswald, anton, inter, italic, art, cutout, ornament)
+    val holo = remember {
+        try { android.graphics.RuntimeShader(Shaders.SUNSET_HOLO) } catch (t: Throwable) { null }  // ERR-40
+    }
+    val assets = remember(oswald, anton, inter, italic, art, cutout, ornament, holo) {
+        CardAssets(oswald, anton, inter, italic, art, cutout, ornament, holo)
     }
     val title = if (opts.longTitle) StarterContent.LONG_TITLE else StarterContent.TITLE
     Column(modifier) {
@@ -300,7 +337,7 @@ fun TestCard(
                 Modifier
                     .fillMaxWidth()
                     .aspectRatio(StarterContent.TRIM_W_MM / StarterContent.TRIM_H_MM)
-            ) { drawTestCard(assets, tier, opts, fit) }
+            ) { drawTestCard(assets, tier, opts, fit, resolved.builtId) }
             if (fit.overflow && showFitChip) {
                 Row(
                     Modifier.fillMaxWidth(),
@@ -315,6 +352,17 @@ fun TestCard(
                     )
                     Text(stringResource(R.string.title_overflow), style = MaterialTheme.typography.bodySmall, color = CardPalette.Warn)
                 }
+            }
+        }
+        if (resolved.builtId == "sunsetHolo" && holo == null) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_smoke_fail),
+                    contentDescription = stringResource(R.string.cd_smoke_fail),
+                    tint = CardPalette.Warn,
+                    modifier = Modifier.size(16.dp)
+                )
+                Text(stringResource(R.string.err40_shader), style = MaterialTheme.typography.bodySmall, color = CardPalette.Warn)
             }
         }
     }

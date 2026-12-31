@@ -82,9 +82,22 @@ object Tiers {
     fun byId(id: String): TierSpec = all.firstOrNull { it.id == id } ?: Street   // EC-043
 }
 
-object Finishes {
-    const val MATTE = "matte"
-    const val SUNSET_HOLO = "sunsetHolo"
+/** 9.1 registry slice for session 3; EC-042: unbuilt or unknown ids render matte, id preserved. */
+object FinishRegistry {
+    val tierDefault = mapOf(
+        "street" to "matte", "made" to "chrome",
+        "kingpin" to "goldFoil", "syndicate" to "sunsetHolo"
+    )
+    val built = setOf("matte", "sunsetHolo", "gilded")
+    val selectable = listOf("matte", "sunsetHolo", "gilded")
+
+    data class Resolved(val requestedId: String, val builtId: String, val unbuilt: Boolean, val isDefault: Boolean)
+
+    fun resolve(tierId: String, override: String?): Resolved {
+        val raw = override ?: tierDefault[tierId] ?: "matte"
+        val builtId = if (raw in built) raw else "matte"
+        return Resolved(raw, builtId, builtId != raw, override == null)
+    }
 }
 
 /** SETTLED 6.3 / 7.5: pip plate and keep-out, measured from right/bottom trim edges. */

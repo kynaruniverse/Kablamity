@@ -67,4 +67,16 @@
     <string name="topbar_title">Top-bar check (OP-07)</string>
     <string name="topbar_limelight_label">Limelight 22 sp (current)</string>
     <string name="topbar_oswald_label">Oswald 22 sp (fallback)</string>
+    <string name="finish_gilded">Gilded (mock)</string>
+    <string name="use_tier_default">Use tier default</string>
+    <string name="effective_finish_default_fmt">Finish: %1$s (tier default)</string>
+    <string name="effective_finish_override_fmt">Finish: %1$s (override)</string>
+    <string name="finish_unbuilt_note">Not built yet — showing matte.</string>
+    <string name="err40_shader">Finish effect unavailable. Showing matte.</string>
+    <string name="spike_title">Offscreen export spike (BX-3)</string>
+    <string name="spike_run">Run offscreen spike</string>
+    <string name="spike_running">Rendering…</string>
+    <string name="spike_row_fmt">%1$d × %2$d px · %3$d ms · %4$d KB</string>
+    <string name="spike_fail_fmt">%1$d × %2$d px · FAILED — %3$s</string>
+    <string name="cd_spike_image">Offscreen-rendered test PNG</string>
 </resources>

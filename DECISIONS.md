@@ -159,3 +159,20 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   Phase0Screen (line 45), a syntax error Spck cannot flag; file replaced wholesale.
   Rule for phone-only edits: multi-part edits get full-file replacements; imports
   always live in the top block.
+- D-039 (session 2 CLOSED, delegated): owner declined the four visual judgments;
+  per 23.3 the tool decided and records them, owner may override any time. Grid
+  scored 12/12 from the on-device v0.0.4 screenshot (breakout silhouette, band tone,
+  rules-box tone; no pip counting) -> 17.3 tier-recognition PASS. OP-02: keep the
+  D-033 corner construction (four steps beside 0.70 mm ink read clean). OP-07: keep
+  Limelight top bar (legible at 22 sp on device).
+- D-040 (session 3 simplifications): sunsetHolo blends via BlendMode.Softlight at
+  alpha 0.85 instead of sampling the content uniform (uniform wiring arrives with
+  the V2 layer bridge); iTime/iTilt frozen at 0 until session 4; region = outer
+  silhouette minus art window (6.1 "sheen across the background"). chrome/goldFoil
+  resolve to matte with a note (EC-042). Gilded mock = gold soft-light wash +
+  highlight, starburst plate per 6.4, pip drawn above the wash (V3 polishes).
+  Offscreen spike draws a graphics-Canvas mirror (shader + band + title + pip in
+  9.5 order) on a HandlerThread; the H3 DrawScope/Canvas bridge for real export is
+  a V1 design item. Either spike outcome closes AC-05; failure adopts the 14.2
+  fallback and is recorded.
+- D-041: versionCode 5 / versionName 0.0.5.

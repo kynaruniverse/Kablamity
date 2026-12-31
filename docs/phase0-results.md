@@ -52,5 +52,16 @@ Observations (debug, not NFR-01 measurements — AC-04):
 | Four steps beside 0.70 mm ink: owner verdict (busy / fine) | _pending_ |
 | Limelight top-bar verdict (OP-07: keep / swap to Oswald) | _pending_ |
 
+## Session 2 — frames (CLOSED, delegated per D-039)
+
+## Session 3 — tier/finish + offscreen spike (in progress)
+
+| Check | Result |
+| --- | --- |
+| Matte Syndicate + holo Street keep pip, geometry, title (17.1 decoupling) | _pending_ |
+| Tier change preserves explicit override; "Use tier default" restores (AC-18) | _pending_ |
+| Gilded is an override, not a fifth tier; starburst behind pip (6.4) | _pending_ |
+| Offscreen spike 815x1110 and 1630x2220 produce correct shader PNGs (AC-05) | _pending_ |
+| Shader compile failure path shows ERR-40 row, never crashes | _pending (probe only)_ |
 ## Sessions 1–5
 To be added per §17.1. Go/no-go record per §17.3 (AC-27).

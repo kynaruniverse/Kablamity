@@ -30,6 +30,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.ui.AppTokens
+import androidx.compose.foundation.Image,
+import androidx.compose.foundation.layout.width,
+import androidx.compose.runtime.rememberCoroutineScope,
+import androidx.compose.ui.graphics.asImageBitmap,
+import androidx.compose.ui.res.painterResource,
+import kotlinx.coroutines.launch,
+import io.github.kynaruniverse.kablamity.export.OffscreenSpike,
+import io.github.kynaruniverse.kablamity.export.SpikeResult
 
 private const val TAG = "Kablamity"
 
@@ -82,6 +90,15 @@ fun DebugDiagnostics() {
     var smoke by remember { mutableStateOf<List<SmokeResult>>(emptyList()) }
     val agsl = remember { probeAgsl() }
     LaunchedEffect(Unit) { smoke = runR8Smoke(context.applicationContext) }
+    var spike by remember { mutableStateOf<List<SpikeResult>>(emptyList()) }
+    var spikeRunning by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val spikeBitmap = remember(spike) {
+        spike.firstOrNull { it.ok }?.file?.let { f ->
+            val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = 4 }
+            android.graphics.BitmapFactory.decodeFile(f.path, opts)
+        }
+    }
 
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(stringResource(R.string.diagnostics_title), style = MaterialTheme.typography.titleMedium)
@@ -119,6 +136,33 @@ fun DebugDiagnostics() {
                     style = MaterialTheme.typography.bodySmall, color = AppTokens.Error
                 )
             }
+        }
+        
+        Text(stringResource(R.string.spike_title), style = MaterialTheme.typography.labelMedium, color = AppTokens.TextMuted)
+        TextButton(enabled = !spikeRunning, onClick = {
+            spikeRunning = true
+            spike = emptyList()
+            scope.launch {
+                spike = OffscreenSpike.runBoth(context.applicationContext)
+                spikeRunning = false
+            }
+        }) { Text(stringResource(if (spikeRunning) R.string.spike_running else R.string.spike_run)) }
+        spike.forEach { r ->
+            if (r.ok) {
+                Text(stringResource(R.string.spike_row_fmt, r.width, r.height, r.ms, r.kb), style = MaterialTheme.typography.bodySmall, color = AppTokens.Ok)
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Icon(painterResource(R.drawable.ic_smoke_fail), stringResource(R.string.cd_smoke_fail), tint = AppTokens.Error, modifier = Modifier.size(16.dp))
+                    Text(stringResource(R.string.spike_fail_fmt, r.width, r.height, r.error), style = MaterialTheme.typography.bodySmall, color = AppTokens.Error)
+                }
+            }
+        }
+        spikeBitmap?.let { bmp ->
+            Image(
+                bitmap = bmp.asImageBitmap(),
+                contentDescription = stringResource(R.string.cd_spike_image),
+                modifier = Modifier.width(160.dp)
+            )
         }
 
         Text(stringResource(R.string.smoke_title), style = MaterialTheme.typography.labelMedium, color = AppTokens.TextMuted)

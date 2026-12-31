@@ -46,19 +46,29 @@ import io.github.kynaruniverse.kablamity.debugtools.DebugDiagnostics
 import io.github.kynaruniverse.kablamity.debugtools.DebugToolsHost
 import io.github.kynaruniverse.kablamity.render.CardOptions
 import io.github.kynaruniverse.kablamity.render.TestCard
-import io.github.kynaruniverse.kablamity.tokens.Finishes
 import io.github.kynaruniverse.kablamity.tokens.Tiers
+import androidx.compose.material3.TextButton,
+import io.github.kynaruniverse.kablamity.tokens.FinishRegistry
+
+private val FINISH_LABELS = mapOf(
+    "matte" to R.string.finish_matte,
+    "sunsetHolo" to R.string.finish_sunset_holo,
+    "gilded" to R.string.finish_gilded,
+    "chrome" to R.string.finish_matte,
+    "goldFoil" to R.string.finish_matte,
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun Phase0Screen() {
     val context = LocalContext.current
     var tierId by rememberSaveable { mutableStateOf(Tiers.Street.id) }
-    var finishId by rememberSaveable { mutableStateOf(Finishes.MATTE) }
+    var finishOverride by rememberSaveable { mutableStateOf<String?>(null) }
     var inputMode by rememberSaveable { mutableStateOf("touch") }
     var showCutout by rememberSaveable { mutableStateOf(true) }
     var longTitle by rememberSaveable { mutableStateOf(false) }
     val tier = Tiers.byId(tierId)
+    val resolved = FinishRegistry.resolve(tier.id, finishOverride)
     val sensorPresent = remember {
         context.getSystemService(SensorManager::class.java)
             ?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR) != null
@@ -117,21 +127,30 @@ fun Phase0Screen() {
 
                 Text(stringResource(R.string.panel_finish), style = MaterialTheme.typography.titleMedium)
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    FilterChip(
-                        selected = finishId == Finishes.MATTE,
-                        onClick = { finishId = Finishes.MATTE },
-                        label = { Text(stringResource(R.string.finish_matte)) },
-                        colors = chipColors
-                    )
-                    FilterChip(
-                        selected = finishId == Finishes.SUNSET_HOLO,
-                        onClick = { finishId = Finishes.SUNSET_HOLO },
-                        label = { Text(stringResource(R.string.finish_sunset_holo)) },
-                        colors = chipColors
-                    )
+                    FinishRegistry.selectable.forEach { id ->
+                        FilterChip(
+                            selected = finishOverride == id,
+                            onClick = { finishOverride = if (finishOverride == id) null else id },
+                            label = { Text(stringResource(FINISH_LABELS[id]!!)) },
+                            colors = chipColors
+                        )
+                    }
                 }
-                if (finishId == Finishes.SUNSET_HOLO) {
-                    Text(stringResource(R.string.finish_note_s3), style = MaterialTheme.typography.bodyMedium, color = AppTokens.Warn)
+                if (finishOverride != null) {
+                    TextButton(onClick = { finishOverride = null }) {
+                        Text(stringResource(R.string.use_tier_default))
+                    }
+                }
+                Text(
+                    stringResource(
+                        if (resolved.isDefault) R.string.effective_finish_default_fmt else R.string.effective_finish_override_fmt,
+                        stringResource(FINISH_LABELS[resolved.requestedId] ?: R.string.finish_matte)
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                if (resolved.unbuilt) {
+                    Text(stringResource(R.string.finish_unbuilt_note), style = MaterialTheme.typography.bodyMedium, color = AppTokens.Warn)
                 }
 
                 Text(stringResource(R.string.panel_input), style = MaterialTheme.typography.titleMedium)

@@ -71,4 +71,20 @@ object FramePaths {
         path.close()
         return path
     }
+    
+    /** 6.4 Chase starburst: 4-point Deco plate, 7.0 mm tip to tip. */
+    fun starburst(cx: Float, cy: Float, tipPx: Float, waistPx: Float): Path {
+        val p = Path()
+        p.moveTo(cx, cy - tipPx)
+        p.lineTo(cx + waistPx, cy - waistPx)
+        p.lineTo(cx + tipPx, cy)
+        p.lineTo(cx + waistPx, cy + waistPx)
+        p.lineTo(cx, cy + tipPx)
+        p.lineTo(cx - waistPx, cy + waistPx)
+        p.lineTo(cx - tipPx, cy)
+        p.lineTo(cx - waistPx, cy - waistPx)
+        p.close()
+        return p
+    }
+    
 }
