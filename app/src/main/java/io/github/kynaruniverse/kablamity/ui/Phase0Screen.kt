@@ -8,11 +8,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -31,24 +31,23 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import io.github.kynaruniverse.kablamity.BuildConfig
 import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.data.StarterContent
 import io.github.kynaruniverse.kablamity.debugtools.DebugDiagnostics
 import io.github.kynaruniverse.kablamity.debugtools.DebugToolsHost
+import io.github.kynaruniverse.kablamity.render.CardOptions
+import io.github.kynaruniverse.kablamity.render.TestCard
 import io.github.kynaruniverse.kablamity.tokens.Finishes
 import io.github.kynaruniverse.kablamity.tokens.Tiers
-import androidx.compose.ui.platform.LocalDensity,
-import androidx.compose.foundation.layout.width,
-import androidx.compose.ui.text.font.Font,
-import androidx.compose.ui.text.font.FontFamily,
-import androidx.compose.ui.unit.sp, 
-import io.github.kynaruniverse.kablamity.render.CardOptions,
-import io.github.kynaruniverse.kablamity.render.TestCard
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -57,8 +56,8 @@ fun Phase0Screen() {
     var tierId by rememberSaveable { mutableStateOf(Tiers.Street.id) }
     var finishId by rememberSaveable { mutableStateOf(Finishes.MATTE) }
     var inputMode by rememberSaveable { mutableStateOf("touch") }
-    var longTitle by rememberSaveable { mutableStateOf(false) }
     var showCutout by rememberSaveable { mutableStateOf(true) }
+    var longTitle by rememberSaveable { mutableStateOf(false) }
     val tier = Tiers.byId(tierId)
     val sensorPresent = remember {
         context.getSystemService(SensorManager::class.java)
@@ -95,6 +94,10 @@ fun Phase0Screen() {
                         .fillMaxWidth()
                         .semantics { contentDescription = cardCd }
                 )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Switch(checked = showCutout, onCheckedChange = { showCutout = it })
+                    Text(stringResource(R.string.show_cutout), style = MaterialTheme.typography.bodyLarge)
+                }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Switch(checked = longTitle, onCheckedChange = { longTitle = it })
                     Text(stringResource(R.string.long_title), style = MaterialTheme.typography.bodyLarge)
@@ -156,7 +159,7 @@ fun Phase0Screen() {
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                
+
                 Text(stringResource(R.string.grid_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.grid_hint), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val tileW = with(LocalDensity.current) { 120f.toDp() }   // 6.5: cues computed at 120 px

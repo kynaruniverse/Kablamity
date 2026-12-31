@@ -274,16 +274,16 @@ fun TestCard(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val assets = remember {
-        CardAssets(
-            ResourcesCompat.getFont(context, R.font.oswald_variable)!!,
-            ResourcesCompat.getFont(context, R.font.anton_regular)!!,
-            ResourcesCompat.getFont(context, R.font.inter_variable)!!,
-            ResourcesCompat.getFont(context, R.font.plus_jakarta_sans_italic_variable)!!,
-            painterResource(R.drawable.starter_art),
-            painterResource(R.drawable.cutout_cat),
-            painterResource(R.drawable.ornament_fan)
-        )
+    val oswald = remember { ResourcesCompat.getFont(context, R.font.oswald_variable)!! }
+    val anton = remember { ResourcesCompat.getFont(context, R.font.anton_regular)!! }
+    val inter = remember { ResourcesCompat.getFont(context, R.font.inter_variable)!! }
+    val italic = remember { ResourcesCompat.getFont(context, R.font.plus_jakarta_sans_italic_variable)!! }
+    // painterResource is @Composable: call it in the composable body, never inside remember { } (D-038).
+    val art = painterResource(R.drawable.starter_art)
+    val cutout = painterResource(R.drawable.cutout_cat)
+    val ornament = painterResource(R.drawable.ornament_fan)
+    val assets = remember(oswald, anton, inter, italic, art, cutout, ornament) {
+        CardAssets(oswald, anton, inter, italic, art, cutout, ornament)
     }
     val title = if (opts.longTitle) StarterContent.LONG_TITLE else StarterContent.TITLE
     Column(modifier) {

@@ -153,3 +153,9 @@ Choices not fixed by spec v2.4, per §0 and §23.3. SETTLED items are never chan
   Marquee dots centred on band centrelines, clear of corner extent + 2 mm.
 - D-037: versionCode 4 / versionName 0.0.4. Session 1 CLOSED: AGSL probe green
   after D-032; ERR-40 contract verified on device.
+- D-038 (session-2 findings): (1) painterResource() is @Composable and cannot be
+  called inside remember { } — the three painters are hoisted into the TestCard
+  body and CardAssets is keyed on them. (2) New imports were pasted mid-file in
+  Phase0Screen (line 45), a syntax error Spck cannot flag; file replaced wholesale.
+  Rule for phone-only edits: multi-part edits get full-file replacements; imports
+  always live in the top block.
