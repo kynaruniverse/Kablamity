@@ -14,6 +14,7 @@ import android.media.ImageReader
 import android.os.Handler
 import android.os.HandlerThread
 import androidx.core.content.res.ResourcesCompat
+import androidx.compose.ui.graphics.asAndroidPath
 import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.render.FramePaths
 import io.github.kynaruniverse.kablamity.render.Shaders
@@ -45,9 +46,9 @@ object OffscreenSpike {
         val reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
         val renderer = HardwareRenderer()
         try {
-            renderer.surface = reader.surface
+            renderer.setSurface(reader.surface)
             val node = RenderNode("spike")
-            renderer.contentRoot = node
+            renderer.setContentRoot(node)
             val c = node.beginRecording(w, h)
 
             val shader = RuntimeShader(Shaders.SUNSET_HOLO)
@@ -75,12 +76,12 @@ object OffscreenSpike {
                 }
             )
             val pip = FramePaths.pipPath(w - bw * 1.5f, h - bw * 1.5f, w * 0.03f, 3)
-            c.drawPath(pip, Paint().apply { color = 0xFF3C424B.toInt(); style = Paint.Style.FILL })
+            c.drawPath(pip.asAndroidPath(), Paint().apply { color = 0xFF3C424B.toInt(); style = Paint.Style.FILL })
 
             node.endRecording()
             val request = renderer.createRenderRequest()
-            request.setSyncAndWait(true)
-            request.commit()
+            request.setWaitForPresent(true)
+            request.syncAndDraw()
 
             val image = reader.acquireLatestImage()
                 ?: return SpikeResult(w, h, ms(t0), 0, false, "no image acquired")

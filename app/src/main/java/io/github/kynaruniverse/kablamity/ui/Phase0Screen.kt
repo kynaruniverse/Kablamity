@@ -47,7 +47,7 @@ import io.github.kynaruniverse.kablamity.debugtools.DebugToolsHost
 import io.github.kynaruniverse.kablamity.render.CardOptions
 import io.github.kynaruniverse.kablamity.render.TestCard
 import io.github.kynaruniverse.kablamity.tokens.Tiers
-import androidx.compose.material3.TextButton,
+import androidx.compose.material3.TextButton
 import io.github.kynaruniverse.kablamity.tokens.FinishRegistry
 
 private val FINISH_LABELS = mapOf(
@@ -96,6 +96,7 @@ fun Phase0Screen() {
                 )
                 val cardCd = stringResource(R.string.cd_card, StarterContent.TITLE, stringResource(tier.nameRes))
                 TestCard(
+                    resolved = resolved,
                     tier = tier,
                     opts = CardOptions(longTitle = longTitle, showCutout = showCutout, grayscale = false),
                     showFitChip = true,
@@ -193,6 +194,7 @@ fun Phase0Screen() {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             rowTiers.forEach { t ->
                                 TestCard(
+                                    resolved = FinishRegistry.resolve(t.id, null),
                                     tier = t,
                                     opts = CardOptions(longTitle = false, showCutout = t.id == "syndicate", grayscale = true),
                                     showFitChip = false,

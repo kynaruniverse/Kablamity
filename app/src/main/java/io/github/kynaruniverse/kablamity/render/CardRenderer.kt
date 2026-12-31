@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.luminance
@@ -45,9 +46,9 @@ import io.github.kynaruniverse.kablamity.tokens.PipGeometry
 import io.github.kynaruniverse.kablamity.tokens.TierSpec
 import kotlin.math.max
 import kotlin.math.min
-import androidx.compose.ui.graphics.ShaderBrush,
-import androidx.compose.ui.graphics.BlendMode,
-import androidx.compose.ui.graphics.drawscope.ClipOp
+import androidx.compose.ui.graphics.ShaderBrush
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.ClipOp
 import io.github.kynaruniverse.kablamity.tokens.FinishRegistry
 
 data class TitleFit(val sizePt: Float, val lines: List<String>, val overflow: Boolean, val lineHPx: Float)
@@ -179,7 +180,7 @@ fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions
     translate(mm(textX), mm(bw + (nameH - 5f) / 2f)) {
         with(assets.ornament) { draw(Size(mm(5f), mm(5f)), colorFilter = grayFilter) }
     }
-    
+
     if (opts.showCutout && tier.breakoutTopMm > 0f) {
         val cw = mm(w - 2 * bw + 2 * tier.breakoutSideMm)
         val ch = mm(artBottom - (artTop - tier.breakoutTopMm))
@@ -213,7 +214,7 @@ fun DrawScope.drawTestCard(assets: CardAssets, tier: TierSpec, opts: CardOptions
             }
         }
     }
-    
+
     drawIntoCanvas { canvas ->
         val c = canvas.nativeCanvas
         fun paint(tf: Typeface, sizePx: Float, color: Color, align: Paint.Align = Paint.Align.LEFT) =
@@ -357,7 +358,7 @@ fun TestCard(
         if (resolved.builtId == "sunsetHolo" && holo == null) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_smoke_fail),
+                    painter = painterResource(R.drawable.ic_overflow),
                     contentDescription = stringResource(R.string.cd_smoke_fail),
                     tint = CardPalette.Warn,
                     modifier = Modifier.size(16.dp)

@@ -30,13 +30,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.kynaruniverse.kablamity.R
 import io.github.kynaruniverse.kablamity.ui.AppTokens
-import androidx.compose.foundation.Image,
-import androidx.compose.foundation.layout.width,
-import androidx.compose.runtime.rememberCoroutineScope,
-import androidx.compose.ui.graphics.asImageBitmap,
-import androidx.compose.ui.res.painterResource,
-import kotlinx.coroutines.launch,
-import io.github.kynaruniverse.kablamity.export.OffscreenSpike,
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.asImageBitmap
+import kotlinx.coroutines.launch
+import io.github.kynaruniverse.kablamity.export.OffscreenSpike
 import io.github.kynaruniverse.kablamity.export.SpikeResult
 
 private const val TAG = "Kablamity"
@@ -137,7 +136,7 @@ fun DebugDiagnostics() {
                 )
             }
         }
-        
+
         Text(stringResource(R.string.spike_title), style = MaterialTheme.typography.labelMedium, color = AppTokens.TextMuted)
         TextButton(enabled = !spikeRunning, onClick = {
             spikeRunning = true
