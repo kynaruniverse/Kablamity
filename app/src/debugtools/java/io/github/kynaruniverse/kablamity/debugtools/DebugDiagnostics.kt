@@ -152,7 +152,7 @@ fun DebugDiagnostics() {
             } else {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     Icon(painterResource(R.drawable.ic_smoke_fail), stringResource(R.string.cd_smoke_fail), tint = AppTokens.Error, modifier = Modifier.size(16.dp))
-                    Text(stringResource(R.string.spike_fail_fmt, r.width, r.height, r.error), style = MaterialTheme.typography.bodySmall, color = AppTokens.Error)
+                    Text(stringResource(R.string.spike_fail_fmt, r.width, r.height, r.error ?: ""), style = MaterialTheme.typography.bodySmall, color = AppTokens.Error)
                 }
             }
         }
