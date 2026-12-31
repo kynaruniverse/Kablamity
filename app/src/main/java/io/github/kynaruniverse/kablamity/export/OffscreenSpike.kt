@@ -45,7 +45,7 @@ object OffscreenSpike {
         val t0 = System.nanoTime()
         val reader = ImageReader.newInstance(w, h, PixelFormat.RGBA_8888, 2)
         val renderer = HardwareRenderer()
-        try {
+        return try {
             renderer.setSurface(reader.surface)
             val node = RenderNode("spike")
             renderer.setContentRoot(node)
